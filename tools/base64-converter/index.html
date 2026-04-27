@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder/Decoder | WebTools Hub</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        textarea { width: 100%; height: 150px; padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-family: monospace; margin-bottom: 15px; }
+        .btn-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-enc { background: var(--primary); color: white; }
+        .btn-dec { background: #10b981; color: white; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="container">
+        <h1>Base64 Converter</h1>
+        <textarea id="textIn" placeholder="Input Text"></textarea>
+        <div class="btn-group">
+            <button class="btn btn-enc" onclick="handleBase64('enc')">Encode</button>
+            <button class="btn btn-dec" onclick="handleBase64('dec')">Decode</button>
+        </div>
+        <textarea id="textOut" placeholder="Resulting Output" readonly></textarea>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        function handleBase64(type) {
+            const val = document.getElementById('textIn').value;
+            const out = document.getElementById('textOut');
+            try {
+                out.value = (type === 'enc') ? btoa(val) : atob(val);
+            } catch(e) {
+                alert("Invalid format for decoding!");
+            }
+        }
+    </script>
+</body>
+</html>

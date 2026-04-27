@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robots.txt Generator | WebTools Hub</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        .tool-box { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow); margin-top: 20px; }
+        select, input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 15px; }
+        .output-area { background: #f1f5f9; padding: 20px; border-radius: 10px; border: 1px dashed var(--primary); font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="container">
+        <h1>Robots.txt Maker</h1>
+        <div class="tool-box">
+            <label>Default User-Agent (Bots)</label>
+            <select id="botPolicy" onchange="makeRobots()">
+                <option value="Allow: /">Allow all bots</option>
+                <option value="Disallow: /">Refuse all bots</option>
+            </select>
+            <label>Sitemap URL (Optional)</label>
+            <input type="text" id="sitemapUrl" placeholder="https://site.com/sitemap.xml" oninput="makeRobots()">
+            <div class="output-area">
+                <pre id="robotsOutput">User-agent: *
+Allow: /</pre>
+            </div>
+        </div>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        function makeRobots() {
+            const policy = document.getElementById('botPolicy').value;
+            const sitemap = document.getElementById('sitemapUrl').value;
+            let result = `User-agent: *\n${policy}`;
+            if(sitemap) result += `\n\nSitemap: ${sitemap}`;
+            document.getElementById('robotsOutput').textContent = result;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Password Generator | WebTools Hub</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        .tool-box { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow); margin-top: 20px; }
+        .pass-display { 
+            background: #f1f5f9; padding: 20px; border-radius: 10px; font-family: monospace; 
+            font-size: 1.5rem; text-align: center; margin-bottom: 20px; word-break: break-all; border: 2px solid #e2e8f0;
+        }
+        .controls { display: grid; gap: 15px; margin-bottom: 20px; }
+        .option { display: flex; justify-content: space-between; align-items: center; }
+        .btn-gen { width: 100%; background: var(--primary); color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="container">
+        <h1>Password Generator</h1>
+        <div class="tool-box">
+            <div id="passwordOut" class="pass-display">P@ssw0rd123</div>
+            <div class="controls">
+                <div class="option">
+                    <label>Length: <span id="lenVal">16</span></label>
+                    <input type="range" id="length" min="8" max="50" value="16" oninput="document.getElementById('lenVal').innerText=this.value">
+                </div>
+                <div class="option">
+                    <label>Include Numbers</label>
+                    <input type="checkbox" id="num" checked>
+                </div>
+                <div class="option">
+                    <label>Include Symbols</label>
+                    <input type="checkbox" id="sym" checked>
+                </div>
+            </div>
+            <button class="btn-gen" onclick="generatePass()">Generate Secure Password</button>
+        </div>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        function generatePass() {
+            const length = document.getElementById('length').value;
+            const incNum = document.getElementById('num').checked;
+            const incSym = document.getElementById('sym').checked;
+            let charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            if(incNum) charset += "0123456789";
+            if(incSym) charset += "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+            
+            let password = "";
+            for (let i = 0; i < length; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            document.getElementById('passwordOut').innerText = password;
+        }
+    </script>
+</body>
+</html>

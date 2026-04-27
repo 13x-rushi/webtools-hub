@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS Lookup Tool | WebTools Hub</title>
+    <meta name="description" content="Check A, MX, CNAME, and TXT records of any domain instantly with our free DNS Lookup tool.">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        .tool-container { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow); margin-top: 20px; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        input[type="text"], select { 
+            padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Poppins'; font-size: 1rem; flex: 1; min-width: 200px;
+        }
+        .btn-lookup { 
+            background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .btn-lookup:hover { background: var(--primary-hover); }
+        
+        .results-area { margin-top: 30px; display: none; }
+        .results-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9rem; }
+        .results-table th, .results-table td { text-align: left; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+        .results-table th { background: #f8fafc; color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        
+        .status-msg { padding: 15px; border-radius: 8px; margin-top: 20px; display: none; }
+        .error { background: #fee2e2; color: #b91c1c; }
+        .loading { background: #e0f2fe; color: #0369a1; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <section class="tool-header">
+            <h1>DNS Lookup</h1>
+            <p>Enter a domain name to retrieve its DNS records from global name servers.</p>
+        </section>
+
+        <div class="tool-container">
+            <div class="input-group">
+                <input type="text" id="domainInput" placeholder="example.com" autocomplete="off">
+                <select id="recordType">
+                    <option value="A">A (IPv4)</option>
+                    <option value="AAAA">AAAA (IPv6)</option>
+                    <option value="MX">MX (Mail)</option>
+                    <option value="TXT">TXT (Text)</option>
+                    <option value="CNAME">CNAME</option>
+                    <option value="NS">NS (Name Server)</option>
+                </select>
+                <button class="btn-lookup" onclick="performDNSLookup()">Lookup Records</button>
+            </div>
+
+            <div id="statusBox" class="status-msg"></div>
+
+            <div id="resultsArea" class="results-area">
+                <h3>DNS Results for <span id="targetDomain"></span></h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Value / Data</th>
+                            <th>TTL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <article class="info-card" style="margin-top: 40px;">
+            <h2>What is a DNS Lookup?</h2>
+            <p>DNS (Domain Name System) acts as the phonebook of the internet. When you type a domain like <em>google.com</em>, your computer performs a DNS lookup to find the IP address associated with that name. This tool allows you to see exactly what records are published for a specific domain.</p>
+            <h3>Common DNS Record Types:</h3>
+            <ul>
+                <li><strong>A Record:</strong> Points a domain to an IPv4 address.</li>
+                <li><strong>MX Record:</strong> Specifies the mail servers responsible for receiving email.</li>
+                <li><strong>TXT Record:</strong> Used for verification (like Google Search Console or SPF/DKIM).</li>
+            </ul>
+        </article>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        async function performDNSLookup() {
+            const domain = document.getElementById('domainInput').value.trim();
+            const type = document.getElementById('recordType').value;
+            const resultsArea = document.getElementById('resultsArea');
+            const resultsBody = document.getElementById('resultsBody');
+            const statusBox = document.getElementById('statusBox');
+
+            if (!domain) {
+                showStatus("Please enter a valid domain name.", "error");
+                return;
+            }
+
+            // UI Reset
+            showStatus("Fetching DNS records...", "loading");
+            resultsArea.style.display = "none";
+            resultsBody.innerHTML = "";
+
+            try {
+                // Using Google Public DNS API
+                const response = await fetch(`https://dns.google/resolve?name=${domain}&type=${type}`);
+                const data = await response.json();
+
+                if (data.Status !== 0) {
+                    showStatus("Could not find records for this domain. Check the spelling.", "error");
+                    return;
+                }
+
+                if (!data.Answer) {
+                    showStatus(`No ${type} records found for this domain.`, "error");
+                    return;
+                }
+
+                // Success
+                statusBox.style.display = "none";
+                document.getElementById('targetDomain').innerText = domain;
+                
+                data.Answer.forEach(record => {
+                    const row = `<tr>
+                        <td><strong>${type}</strong></td>
+                        <td>${record.data}</td>
+                        <td>${record.TTL}s</td>
+                    </tr>`;
+                    resultsBody.innerHTML += row;
+                });
+
+                resultsArea.style.display = "block";
+
+            } catch (error) {
+                showStatus("Connection error. Please try again later.", "error");
+            }
+        }
+
+        function showStatus(msg, type) {
+            const statusBox = document.getElementById('statusBox');
+            statusBox.innerText = msg;
+            statusBox.className = `status-msg ${type}`;
+            statusBox.style.display = "block";
+        }
+    </script>
+</body>
+</html>

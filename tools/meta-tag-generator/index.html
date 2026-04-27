@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Tag Generator | WebTools Hub</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        .tool-box { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow); margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Poppins'; }
+        .output-area { margin-top: 25px; background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 10px; position: relative; }
+        pre { white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; margin: 0; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--primary); border: none; color: white; padding: 5px 12px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <main class="container">
+        <h1>Meta Tag Generator</h1>
+        <div class="tool-box">
+            <div class="form-group">
+                <label>Site Title</label>
+                <input type="text" id="metaTitle" placeholder="e.g. My Awesome Website" oninput="generateMeta()">
+            </div>
+            <div class="form-group">
+                <label>Site Description</label>
+                <textarea id="metaDesc" rows="3" placeholder="Describe your site for Google..." oninput="generateMeta()"></textarea>
+            </div>
+            <div class="output-area">
+                <button class="copy-btn" onclick="copyCode('metaCode')">Copy</button>
+                <pre id="metaCode">&lt;!-- Fill fields to generate code --&gt;</pre>
+            </div>
+        </div>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+        function generateMeta() {
+            const title = document.getElementById('metaTitle').value;
+            const desc = document.getElementById('metaDesc').value;
+            const code = `<title>${title}</title>
+<meta name="title" content="${title}">
+<meta name="description" content="${desc}">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">`;
+            document.getElementById('metaCode').textContent = code;
+        }
+        function copyCode(id) {
+            const code = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(code);
+            alert("Code copied to clipboard!");
+        }
+    </script>
+</body>
+</html>

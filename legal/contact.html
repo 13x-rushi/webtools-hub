@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | WebTools Hub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .contact-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 40px auto;
+            border: 1px solid #e2e8f0;
+        }
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .contact-email {
+            display: inline-block;
+            background: var(--light);
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            border: 1px dashed var(--primary);
+            word-break: break-all; /* Ensures long emails don't break mobile layout */
+        }
+        .personal-note {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <div class="contact-card">
+            <span class="contact-icon">✉️</span>
+            <h1>Get in Touch</h1>
+            <p>Have a question or a suggestion for a new tool? I'm always looking to improve this project!</p>
+            
+            <a href="mailto:support@yourdomain.com" class="contact-email">
+                support@yourdomain.com
+            </a>
+
+            <p><strong>Response Time:</strong> I'm a student, but I check my mail daily. Expect a reply within 24 hours.</p>
+            
+            <p class="personal-note">
+                "I built WebTools Hub to solve my own daily dev problems. I hope it helps you too!" 
+                <br>— Your Name
+            </p>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
